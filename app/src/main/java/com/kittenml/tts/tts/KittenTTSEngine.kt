@@ -20,7 +20,6 @@ import java.io.File
 class KittenTTSEngine(private val context: Context) : AutoCloseable {
 
     companion object {
-        const val MODEL_NAME = "nano"
         const val SAMPLE_RATE = 24000
 
         val VOICE_NAMES = listOf("Bella", "Jasper", "Luna", "Bruno", "Rosie", "Hugo", "Kiki", "Leo")
@@ -47,13 +46,20 @@ class KittenTTSEngine(private val context: Context) : AutoCloseable {
      * Initialize the engine: extract assets, load config, load model.
      * Call from a background coroutine.
      *
+     * @param modelName The model variant to load: "nano", "micro", or "mini"
      * @param onProgress Callback with progress message
      */
-    suspend fun initialize(onProgress: (String) -> Unit = {}) {
-        onProgress("Extracting model files…")
-        val modelDir = AssetExtractor.getModelDir(context, MODEL_NAME)
-        AssetExtractor.extractDir(context, "models/$MODEL_NAME", modelDir)
+    suspend fun initialize(modelName: String = "nano", onProgress: (String) -> Unit = {}) {
+        if (modelName == "nano") {
+            onProgress("Extracting model files…")
+        }
+        val modelDir = AssetExtractor.getModelDir(context, modelName)
+        // Only extract from assets for the bundled nano model
+        if (modelName == "nano") {
+            AssetExtractor.extractDir(context, "models/nano", modelDir)
+        }
 
+        // eSpeak-NG data is model-agnostic; always extracted from the bundled nano assets
         onProgress("Extracting eSpeak-NG data…")
         val espeakDir = AssetExtractor.getEspeakDataDir(context)
         AssetExtractor.extractDir(context, "models/nano/espeak-ng-data", espeakDir)
@@ -163,9 +169,22 @@ class KittenTTSEngine(private val context: Context) : AutoCloseable {
 
     fun getAvailableVoices(): List<String> = VOICE_NAMES
 
+    /**
+     * Reinitialize the engine with a different model.
+     * Closes the current session before loading the new model.
+     */
+    suspend fun reinitialize(modelName: String, onProgress: (String) -> Unit = {}) {
+        close()
+        initialize(modelName, onProgress)
+    }
+
     override fun close() {
         session?.close()
         session = null
+        voiceMatrices.clear()
+        config = null
+        voiceAliases = emptyMap()
+        speedPriors = emptyMap()
         isReady = false
     }
 }

@@ -26,7 +26,17 @@
             android:text="Offline Neural Text-to-Speech"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="12dp" />
+
+        <!-- Model selector chip -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/modelChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Model: Nano"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_marginBottom="16dp"
+            app:icon="@android:drawable/ic_menu_manage" />
 
         <!-- Status / Progress -->
         <com.google.android.material.progressindicator.LinearProgressIndicator

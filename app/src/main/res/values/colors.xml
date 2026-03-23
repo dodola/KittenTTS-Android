@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
+    <!-- Orange primary palette -->
+    <color name="orange_primary">#FFE65100</color>
+    <color name="orange_primary_container">#FFFFD180</color>
+    <color name="orange_on_primary">#FFFFFFFF</color>
+    <color name="orange_on_primary_container">#FF3E1800</color>
+
+    <color name="orange_secondary">#FFBF360C</color>
+    <color name="orange_secondary_container">#FFFFCCBC</color>
+    <color name="orange_on_secondary">#FFFFFFFF</color>
+    <color name="orange_on_secondary_container">#FF3E0A00</color>
+
+    <color name="orange_tertiary">#FFF57C00</color>
+    <color name="orange_surface">#FFFFFBFE</color>
+    <color name="orange_on_surface">#FF1C1B1F</color>
+    <color name="orange_surface_variant">#FFFFF3E0</color>
+    <color name="orange_on_surface_variant">#FF4E3B2A</color>
+    <color name="orange_outline">#FFBF8C6A</color>
+    <color name="orange_background">#FFFFFBFE</color>
+    <color name="orange_on_background">#FF1C1B1F</color>
+
+    <!-- Waveform background -->
+    <color name="waveform_background">#FFFFF8F0</color>
+
+    <!-- Legacy (kept for compatibility) -->
     <color name="white">#FFFFFFFF</color>
-    <color name="waveform_background">#FFF5F5F5</color>
+    <color name="black">#FF000000</color>
 </resources>
