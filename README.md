@@ -1,5 +1,7 @@
 # KittenTTS Android
 
+![KittenTTS Android](intro.png)
+
 A fully offline Android TTS app powered by [KittenTTS](https://github.com/KittenML/KittenTTS) ONNX models and eSpeak-NG phonemization. No internet required — all model files are bundled in the APK.
 
 ## Features
