@@ -1,6 +1,6 @@
 # KittenTTS Android
 
-![KittenTTS Android](intro.png)
+<img src="icon.png" width="96" />
 
 完全离线的 Android 文字转语音（TTS）应用，基于 [KittenTTS](https://github.com/KittenML/KittenTTS) ONNX 模型和 eSpeak-NG 音素化技术。无需联网——所有模型文件均内置于 APK 中。
 
@@ -103,3 +103,7 @@ app/src/main/
 - KittenTTS 模型权重：参见 [KittenML/kitten-tts-nano-0.8](https://huggingface.co/KittenML/kitten-tts-nano-0.8)
 - eSpeak-NG：[GPL v3](https://github.com/espeak-ng/espeak-ng/blob/master/COPYING)
 - Android 应用代码：MIT
+
+## 预览
+
+<img src="intro.png" width="360" />

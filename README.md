@@ -1,6 +1,6 @@
 # KittenTTS Android
 
-![KittenTTS Android](intro.png)
+<img src="icon.png" width="96" />
 
 A fully offline Android TTS app powered by [KittenTTS](https://github.com/KittenML/KittenTTS) ONNX models and eSpeak-NG phonemization. No internet required — all model files are bundled in the APK.
 
@@ -103,3 +103,7 @@ To switch models, run `setup_models.sh` with a different repo and replace the as
 - KittenTTS model weights: see [KittenML/kitten-tts-nano-0.8](https://huggingface.co/KittenML/kitten-tts-nano-0.8)
 - eSpeak-NG: [GPL v3](https://github.com/espeak-ng/espeak-ng/blob/master/COPYING)
 - Android app code: MIT
+
+## Preview
+
+<img src="intro.png" width="360" />
